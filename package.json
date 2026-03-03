@@ -1,0 +1,14 @@
+{
+  "name": "zotero-rss-llm-filter",
+  "version": "0.1.0",
+  "description": "Core engine and scaffolding for a Zotero RSS filtering plugin powered by user-provided LLM API keys.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "lint": "node --check src/*.js src/**/*.js plugin/*.js plugin/content/*.js",
+    "build:xpi": "node scripts/build-xpi.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

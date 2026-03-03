@@ -1,0 +1,136 @@
+<vbox id="rss-llm-filter-pref-root" onload="RSSLlmFilter_Preferences.init()">
+  <groupbox id="rss-llm-filter-pref-provider">
+    <label><html:h2>RSS LLM Filter</html:h2></label>
+    <description>
+      Configure all filter rules and model settings here. These values are read when filtering RSS items.
+    </description>
+
+    <hbox align="center">
+      <label value="API Key" control="rss-llm-filter-pref-apiKey"/>
+      <spacer flex="1"/>
+      <html:input
+        id="rss-llm-filter-pref-apiKey"
+        type="password"
+        preference="extensions.rss-llm-filter.apiKey"
+        style="width: 420px;"
+      />
+    </hbox>
+
+    <hbox align="center">
+      <label value="API Base URL" control="rss-llm-filter-pref-baseUrl"/>
+      <spacer flex="1"/>
+      <html:input
+        id="rss-llm-filter-pref-baseUrl"
+        type="text"
+        preference="extensions.rss-llm-filter.baseUrl"
+        style="width: 420px;"
+      />
+    </hbox>
+
+    <hbox align="center">
+      <label value="Model" control="rss-llm-filter-pref-model"/>
+      <spacer flex="1"/>
+      <html:input
+        id="rss-llm-filter-pref-model"
+        type="text"
+        preference="extensions.rss-llm-filter.model"
+        style="width: 420px;"
+      />
+    </hbox>
+
+    <hbox align="center">
+      <label value="Strictness" control="rss-llm-filter-pref-strictness"/>
+      <spacer flex="1"/>
+      <menulist id="rss-llm-filter-pref-strictness" preference="extensions.rss-llm-filter.strictness">
+        <menupopup>
+          <menuitem label="Conservative (prefer keep)" value="conservative"/>
+          <menuitem label="Balanced" value="balanced"/>
+          <menuitem label="Aggressive (prefer drop)" value="aggressive"/>
+        </menupopup>
+      </menulist>
+    </hbox>
+
+    <hbox align="center">
+      <label value="Min Confidence to Drop (0-1)" control="rss-llm-filter-pref-minConfidenceDrop"/>
+      <spacer flex="1"/>
+      <html:input
+        id="rss-llm-filter-pref-minConfidenceDrop"
+        type="number"
+        min="0"
+        max="1"
+        step="0.01"
+        preference="extensions.rss-llm-filter.minConfidenceDrop"
+        style="width: 100px;"
+      />
+    </hbox>
+  </groupbox>
+
+  <groupbox id="rss-llm-filter-pref-rules">
+    <label><html:h3>Filtering Rules</html:h3></label>
+
+    <label value="Keep Criteria (one rule per line)"/>
+    <html:textarea
+      id="rss-llm-filter-pref-keepCriteria"
+      preference="extensions.rss-llm-filter.keepCriteria"
+      style="width: 100%; min-height: 72px;"
+    />
+
+    <label value="Drop Criteria (one rule per line)"/>
+    <html:textarea
+      id="rss-llm-filter-pref-dropCriteria"
+      preference="extensions.rss-llm-filter.dropCriteria"
+      style="width: 100%; min-height: 72px;"
+    />
+
+    <label value="Always Keep Keywords (one per line)"/>
+    <html:textarea
+      id="rss-llm-filter-pref-alwaysKeepKeywords"
+      preference="extensions.rss-llm-filter.alwaysKeepKeywords"
+      style="width: 100%; min-height: 56px;"
+    />
+
+    <label value="Always Drop Keywords (one per line)"/>
+    <html:textarea
+      id="rss-llm-filter-pref-alwaysDropKeywords"
+      preference="extensions.rss-llm-filter.alwaysDropKeywords"
+      style="width: 100%; min-height: 56px;"
+    />
+
+    <label value="Always Keep Sources (one per line)"/>
+    <html:textarea
+      id="rss-llm-filter-pref-alwaysKeepSources"
+      preference="extensions.rss-llm-filter.alwaysKeepSources"
+      style="width: 100%; min-height: 56px;"
+    />
+
+    <label value="Always Drop Sources (one per line)"/>
+    <html:textarea
+      id="rss-llm-filter-pref-alwaysDropSources"
+      preference="extensions.rss-llm-filter.alwaysDropSources"
+      style="width: 100%; min-height: 56px;"
+    />
+  </groupbox>
+
+  <groupbox id="rss-llm-filter-pref-examples">
+    <label><html:h3>Examples and Actions</html:h3></label>
+    <description>
+      Examples JSON format: [{"title":"...","abstract":"...","label":"keep|drop","note":"..."}]
+    </description>
+
+    <html:textarea
+      id="rss-llm-filter-pref-examplesRaw"
+      preference="extensions.rss-llm-filter.examples"
+      style="width: 100%; min-height: 160px; font-family: ui-monospace, Menlo, monospace;"
+    />
+
+    <hbox>
+      <button id="rss-llm-filter-pref-validateExamples" label="Validate Examples JSON"/>
+      <button id="rss-llm-filter-pref-resetExamples" label="Reset Example Template"/>
+      <button id="rss-llm-filter-pref-clearDecisionLog" label="Clear Decision Log"/>
+    </hbox>
+    <hbox>
+      <button id="rss-llm-filter-pref-testConnection" label="Test API Connection"/>
+      <button id="rss-llm-filter-pref-runSelection" label="Filter Selected RSS Items"/>
+    </hbox>
+  </groupbox>
+</vbox>

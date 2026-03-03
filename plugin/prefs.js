@@ -1,0 +1,13 @@
+pref("extensions.rss-llm-filter.apiKey", "");
+pref("extensions.rss-llm-filter.baseUrl", "https://api.openai.com/v1");
+pref("extensions.rss-llm-filter.model", "gpt-4.1-mini");
+pref("extensions.rss-llm-filter.strictness", "balanced");
+pref("extensions.rss-llm-filter.minConfidenceDrop", "0.65");
+pref("extensions.rss-llm-filter.keepCriteria", "");
+pref("extensions.rss-llm-filter.dropCriteria", "");
+pref("extensions.rss-llm-filter.alwaysKeepKeywords", "");
+pref("extensions.rss-llm-filter.alwaysDropKeywords", "");
+pref("extensions.rss-llm-filter.alwaysKeepSources", "");
+pref("extensions.rss-llm-filter.alwaysDropSources", "");
+pref("extensions.rss-llm-filter.examples", "[]");
+pref("extensions.rss-llm-filter.decisionLog", "[]");

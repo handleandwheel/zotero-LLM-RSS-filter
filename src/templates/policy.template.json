@@ -1,0 +1,31 @@
+{
+  "keepCriteria": [
+    "Papers about retrieval-augmented generation in production systems",
+    "Empirical benchmarks on agent reliability or tool-use evaluation"
+  ],
+  "dropCriteria": [
+    "Papers focused on medical imaging",
+    "Articles that are only opinion pieces without experiments"
+  ],
+  "hardRules": {
+    "alwaysKeepKeywords": ["survey", "benchmark"],
+    "alwaysDropKeywords": ["call for papers"],
+    "alwaysKeepSources": [],
+    "alwaysDropSources": []
+  },
+  "examples": [
+    {
+      "title": "Robust Tool-Use Evaluation for Autonomous Agents",
+      "abstract": "We release a benchmark suite for measuring tool-use failures.",
+      "label": "keep",
+      "note": "Directly matches reliability + benchmark interest."
+    },
+    {
+      "title": "A Perspective on AI Hype in Consumer Apps",
+      "abstract": "An opinion-based essay with no experiments.",
+      "label": "drop",
+      "note": "Not empirical."
+    }
+  ],
+  "strictness": "balanced"
+}

@@ -1,0 +1,15 @@
+{
+  "manifest_version": 2,
+  "name": "RSS LLM Filter",
+  "version": "0.1.0",
+  "description": "Filter Zotero RSS feed items with user-defined rules and LLM APIs.",
+  "homepage_url": "https://github.com/liuyuming/rss_filter",
+  "applications": {
+    "zotero": {
+      "id": "rss-llm-filter@example.com",
+      "update_url": "https://example.com/rss-llm-filter/updates.json",
+      "strict_min_version": "7.0",
+      "strict_max_version": "7.1.*"
+    }
+  }
+}
